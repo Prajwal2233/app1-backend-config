@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app1-backend
+  labels:
+    app: app1-backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: app1-backend
+  template:
+    metadata:
+      labels:
+        app: app1-backend
+    spec:
+      tolerations:
+        - key: node-role.kubernetes.io/control-plane
+          operator: Exists
+          effect: NoSchedule
+      nodeSelector:
+        mynode: primary
+      imagePullSecrets:
+        - name: dockerhub-secret
+      containers:
+        - name: app1-backend
+          image: prajwal2233/app1-backend:v1.0.0
+          ports:
+            - containerPort: 5000
