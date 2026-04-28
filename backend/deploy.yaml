@@ -24,6 +24,6 @@ spec:
         - name: dockerhub-secret
       containers:
         - name: app1-backend
-          image: prajwal2233/app1-backend:v1.0.0
+          image: prajwal2233/app1-backend:v2.0.0
           ports:
             - containerPort: 5000
